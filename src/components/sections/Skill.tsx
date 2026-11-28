@@ -2,25 +2,31 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import {
-  Code2,
-  Database,
-  Cloud,
-  Server,
-  Settings,
-  MessageSquare,
-} from "lucide-react";
+import { Code2, Database, Cloud, Server, Network, Gauge } from "lucide-react";
 
 const skillCategories = [
   {
     title: "Languages",
     icon: Code2,
-    skills: ["Python", "JavaScript", "TypeScript", "Java", "SQL", "Shell"],
+    skills: ["Python", "JavaScript", "TypeScript", "SQL", "TCL", "Shell Scripting"],
+  },
+  {
+    title: "Backend & APIs",
+    icon: Network,
+    skills: [
+      "Microservices",
+      "REST API Design",
+      "Distributed Systems",
+      "System Design (HLD/LLD)",
+      "Event-Driven (Kafka)",
+      "OAuth2",
+      "JWT",
+    ],
   },
   {
     title: "Frameworks",
     icon: Server,
-    skills: ["Django", "FastAPI", "Node.js", "Express"],
+    skills: ["Node.js", "Express", "FastAPI", "Django"],
   },
   {
     title: "Databases",
@@ -30,20 +36,20 @@ const skillCategories = [
   {
     title: "Cloud & DevOps",
     icon: Cloud,
-    skills: ["AWS", "Docker", "CI/CD", "GitHub Actions"],
+    skills: ["AWS", "Docker", "Git", "CI/CD", "GitHub Actions", "Linux"],
   },
   {
-    title: "Messaging",
-    icon: MessageSquare,
-    skills: ["Kafka", "Event-Driven Architectures"],
-  },
-  {
-    title: "Tools & Practices",
-    icon: Settings,
-    skills: ["Git", "Linux", "REST APIs", "Microservices", "System Design"],
+    title: "Engineering Practices",
+    icon: Gauge,
+    skills: [
+      "Performance Optimization",
+      "Observability (Grafana, Splunk)",
+      "Automated Testing",
+      "ETL Pipelines",
+      "Agile/SDLC",
+    ],
   },
 ];
-
 
 export default function Skill() {
     const ref = useRef(null);

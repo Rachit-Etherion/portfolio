@@ -12,7 +12,7 @@ const AboutSection = () => {
     {
       icon: GraduationCap,
       title: "Education",
-      description: "B.Tech in Computer Science from Dr. A.P.J. Abdul Kalam Technical University (2017-2021)",
+      description: "B.Tech in Computer Science, Dr. A.P.J. Abdul Kalam Technical University, Lucknow (2017–2021)",
     },
     {
       icon: Target,
@@ -22,12 +22,12 @@ const AboutSection = () => {
     {
       icon: Code,
       title: "Expertise",
-      description: "System Design (HLD & LLD), Microservices, Event-Driven Architecture, Cloud Solutions",
+      description: "System Design (HLD & LLD), microservices, event-driven architecture with Kafka, and observability",
     },
     {
       icon: Coffee,
       title: "Philosophy",
-      description: "Write clean code, optimize relentlessly, and never stop learning new technologies",
+      description: "Measure first, optimize what matters, and leave every system easier to operate than I found it",
     },
   ];
 
@@ -54,33 +54,37 @@ const AboutSection = () => {
           >
             <div className="space-y-6 text-muted-foreground">
               <p className="text-lg leading-relaxed">
-                I'm a <span className="text-foreground font-medium">results-driven Software Engineer</span> with{" "}
-                <span className="text-primary font-semibold">5+ years of experience</span> in designing, developing, and
-                optimizing scalable systems and high-performance applications.
+                I&apos;m a <span className="text-foreground font-medium">Senior Software Engineer</span> with{" "}
+                <span className="text-primary font-semibold">5+ years of experience</span> building scalable backend
+                systems and distributed services in Python and Node.js.
               </p>
               <p className="leading-relaxed">
-                Currently working at <span className="text-foreground font-medium">Bloomberg</span> on the <span className="text-primary font-semibold">Buy Side</span> team, engineering high-performance and low-latency financial systems. My expertise spans across backend development, distributed architectures, financial workflows, and database optimization.
+                At <span className="text-foreground font-medium">Bloomberg</span>, I build the microservices behind a
+                portfolio analytics platform: assembling risk and Value at Risk calculations, processing portfolios of
+                50K+ positions, and running the entitlement service that decides who can see which report data.
               </p>
               <p className="leading-relaxed">
-                I'm passionate about building robust, secure, and reliable solutions. Whether it's optimizing data pipelines,
-                architecting microservices, or resolving complex production issues – I thrive on challenges that push the
-                boundaries of what's possible.
+                Before that, I spent five years at <span className="text-foreground font-medium">FactSet</span> making
+                a SaaS platform for 8M+ users faster and more reliable through API optimization, ETL pipelines, SLOs and
+                alerting, and a lot of root-cause analysis. I care about systems that are fast, observable, and boring
+                to operate.
               </p>
             </div>
 
             {/* Stats */}
-            <div className="grid grid-cols-3 gap-4 mt-8">
+            <div className="grid grid-cols-2 gap-4 mt-8">
               {[
-                { value: "5+", label: "Years Exp" },
+                { value: "5+", label: "Years Experience" },
                 { value: "8M+", label: "Users Served" },
-                { value: "99%+", label: "Uptime" },
+                { value: "99.9%", label: "Availability Sustained" },
+                { value: "1M+", label: "Access Checks / Day" },
               ].map((stat, index) => (
                 <motion.div
                   key={stat.label}
                   initial={{ opacity: 0, y: 20 }}
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.6, delay: 0.4 + index * 0.1 }}
-                  className="text-center p-4 rounded-lg bg-card"
+                  className="text-center p-4 rounded-lg bg-card border border-border/50"
                 >
                   <div className="text-2xl lg:text-3xl font-bold gradient-text">
                     {stat.value}

@@ -94,7 +94,7 @@ export const Project = () => {
     const isInView = useInView(ref, { once: true, margin: "-100px" });
 
     return (
-        <section id="projects" className="py-24 bg-secondary/30">
+        <section id="projects" className="py-24">
         <div className="section-container" ref={ref}>
             <motion.div
             initial={{ opacity: 0, y: 20 }}

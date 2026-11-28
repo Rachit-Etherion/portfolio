@@ -1,85 +1,55 @@
 "use client";
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
-import { Github, GitCommit, Star, GitFork } from "lucide-react";
-import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
+import { motion, useInView } from "framer-motion";
+import { useMemo, useRef } from "react";
+import { Github, GitCommit, GitFork } from "lucide-react";
+import type { ContributionDay, GitHubData } from "@/lib/github";
+import { GITHUB_USERNAME } from "@/lib/github";
 
-export const GitHubActivity = () => {
+const LEVEL_COLORS = [
+  "bg-secondary",
+  "bg-primary/25",
+  "bg-primary/50",
+  "bg-primary/75",
+  "bg-primary",
+];
+
+const dateFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+/** Group days into Sunday-first week columns, padding the first week so rows line up with weekdays. */
+function toWeeks(days: ContributionDay[]): (ContributionDay | null)[][] {
+  if (days.length === 0) return [];
+  const padding = new Date(`${days[0].date}T00:00:00Z`).getUTCDay();
+  const cells: (ContributionDay | null)[] = [...Array(padding).fill(null), ...days];
+  const weeks: (ContributionDay | null)[][] = [];
+  for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
+  return weeks;
+}
+
+function describe(day: ContributionDay) {
+  const date = dateFormatter.format(new Date(`${day.date}T00:00:00Z`));
+  if (day.count === 0) return `No contributions on ${date}`;
+  return `${day.count} contribution${day.count === 1 ? "" : "s"} on ${date}`;
+}
+
+export const GitHubActivity = ({ data }: { data: GitHubData | null }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const weeks = useMemo(() => toWeeks(data?.contributions ?? []), [data]);
 
-  // Seeded random function for consistent server/client rendering
-  const seededRandom = (seed: number) => {
-    const x = Math.sin(seed) * 10000;
-    return x - Math.floor(x);
-  };
-
-  // Generate mock contribution data with seeded randomness
-  const generateContributions = () => {
-    const weeks = 52;
-    const daysPerWeek = 7;
-    const contributions = [];
-    let seed = 12345; // Fixed seed for consistent results
-
-    for (let week = 0; week < weeks; week++) {
-      const weekData = [];
-      for (let day = 0; day < daysPerWeek; day++) {
-        // More activity in recent weeks
-        const baseActivity = week > 40 ? 0.4 : 0.15;
-        seed++; // Increment seed for next random value
-        const random = seededRandom(seed);
-        let level = 0;
-        if (random > 0.7 + baseActivity) level = 3;
-        else if (random > 0.5 + baseActivity) level = 2;
-        else if (random > 0.3 + baseActivity) level = 1;
-        weekData.push(level);
-      }
-      contributions.push(weekData);
-    }
-    return contributions;
-  };
-
-  const contributions = generateContributions();
-
-  const getLevelColor = (level: number) => {
-    switch (level) {
-      case 0:
-        return "bg-secondary";
-      case 1:
-        return "bg-primary/30";
-      case 2:
-        return "bg-primary/60";
-      case 3:
-        return "bg-primary";
-      default:
-        return "bg-secondary";
-    }
-  };
-
-  const getCellInfo = (weekIndex: number, dayIndex: number, level: number) => {
-    const today = new Date();
-    // Calculate total days behind today
-    const daysAgo = (51 - weekIndex) * 7 + (6 - dayIndex);
-    const cellDate = new Date(today);
-    cellDate.setDate(today.getDate() - daysAgo);
-    
-    const dateStr = cellDate.toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    });
-
-    let contributionText = "No contributions";
-    if (level === 1) contributionText = "1-2 contributions";
-    else if (level === 2) contributionText = "3-4 contributions";
-    else if (level === 3) contributionText = "5+ contributions";
-
-    return `${contributionText} on ${dateStr}`;
-  };
+  const stats = data
+    ? [
+        { icon: GitCommit, label: "Contributions (last year)", value: data.totalContributions.toLocaleString("en-US") },
+        { icon: GitFork, label: "Public Repositories", value: String(data.publicRepos) },
+      ]
+    : [];
 
   return (
-    <section id="github" className="py-24">
+    <section id="github" className="py-24 bg-secondary/30">
       <div className="section-container" ref={ref}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -99,82 +69,68 @@ export const GitHubActivity = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="glass-card rounded-xl p-6 lg:p-8"
         >
-          {/* Stats */}
-          <div className="flex flex-wrap justify-center gap-8 mb-8 text-foreground">
-            {[
-              { icon: GitCommit, label: "Contributions", value: "26+" },
-              { icon: Star, label: "Stars Earned", value: "0" },
-              { icon: GitFork, label: "Repositories", value: "11" },
-            ].map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
-                className="text-center"
-              >
-                <div className="flex items-center justify-center gap-2 mb-1">
-                  <stat.icon className="w-5 h-5 text-primary" />
-                  <span className="text-2xl font-bold">{stat.value}</span>
-                </div>
-                <span className="text-sm text-muted-foreground">
-                  {stat.label}
-                </span>
-              </motion.div>
-            ))}
-          </div>
+          {data && (
+            <>
+              <div className="flex flex-wrap justify-center gap-8 sm:gap-12 mb-8 text-foreground">
+                {stats.map((stat) => (
+                  <div key={stat.label} className="text-center">
+                    <div className="flex items-center justify-center gap-2 mb-1">
+                      <stat.icon className="w-5 h-5 text-primary" />
+                      <span className="text-2xl font-bold">{stat.value}</span>
+                    </div>
+                    <span className="text-sm text-muted-foreground">{stat.label}</span>
+                  </div>
+                ))}
+              </div>
 
-          {/* Contribution Graph */}
-          <div className="overflow-x-auto pb-4">
-            <div className="flex gap-1 min-w-max justify-center">
-              {contributions.map((week, weekIndex) => (
-                <div key={weekIndex} className="flex flex-col gap-1">
-                  {week.map((level, dayIndex) => (
-                    <Tooltip key={`${weekIndex}-${dayIndex}`}>
-                      <TooltipTrigger asChild>
-                        <motion.div
-                          initial={{ opacity: 0, scale: 0 }}
-                          animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                          transition={{
-                            duration: 0.3,
-                            delay: 0.5 + weekIndex * 0.01,
-                          }}
-                          className={`w-3 h-3 rounded-sm ${getLevelColor(
-                            level
-                          )} transition-colors hover:ring-2 hover:ring-primary/50 cursor-pointer`}
-                        />
-                      </TooltipTrigger>
-                      <TooltipContent side="top" className="bg-card text-foreground border-border">
-                        {getCellInfo(weekIndex, dayIndex, level)}
-                      </TooltipContent>
-                    </Tooltip>
+              <div className="overflow-x-auto pb-4">
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={isInView ? { opacity: 1 } : {}}
+                  transition={{ duration: 0.8, delay: 0.4 }}
+                  className="flex gap-[3px] min-w-max mx-auto w-fit"
+                  role="img"
+                  aria-label={`${data.totalContributions} GitHub contributions in the last year`}
+                >
+                  {weeks.map((week, weekIndex) => (
+                    <div key={weekIndex} className="flex flex-col gap-[3px]">
+                      {week.map((day, dayIndex) =>
+                        day ? (
+                          <div
+                            key={day.date}
+                            title={describe(day)}
+                            className={`w-[11px] h-[11px] rounded-[2px] ${
+                              LEVEL_COLORS[day.level] ?? LEVEL_COLORS[0]
+                            } hover:ring-2 hover:ring-primary/50`}
+                          />
+                        ) : (
+                          <div key={`pad-${dayIndex}`} className="w-[11px] h-[11px]" />
+                        )
+                      )}
+                    </div>
                   ))}
-                </div>
-              ))}
-            </div>
-          </div>
+                </motion.div>
+              </div>
 
-          {/* Legend */}
-          <div className="flex items-center justify-center gap-2 mt-4 text-xs text-muted-foreground">
-            <span>Less</span>
-            {[0, 1, 2, 3].map((level) => (
-              <div
-                key={level}
-                className={`w-3 h-3 rounded-sm ${getLevelColor(level)}`}
-              />
-            ))}
-            <span>More</span>
-          </div>
+              <div className="flex items-center justify-center gap-2 mt-4 text-xs text-muted-foreground">
+                <span>Less</span>
+                {LEVEL_COLORS.map((color) => (
+                  <div key={color} className={`w-[11px] h-[11px] rounded-[2px] ${color}`} />
+                ))}
+                <span>More</span>
+              </div>
+            </>
+          )}
 
-          {/* GitHub Link */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className="text-center mt-8 text-foreground"
-          >
+          {!data && (
+            <p className="text-center text-muted-foreground">
+              See my open-source work and side projects on GitHub.
+            </p>
+          )}
+
+          <div className="text-center mt-8 text-foreground">
             <a
-              href="https://github.com/Rachit-Etherion"
+              href={`https://github.com/${GITHUB_USERNAME}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 bg-secondary hover:bg-accent rounded-lg transition-colors"
@@ -182,7 +138,7 @@ export const GitHubActivity = () => {
               <Github className="w-5 h-5" />
               <span className="font-medium">View GitHub Profile</span>
             </a>
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>

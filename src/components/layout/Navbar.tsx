@@ -6,21 +6,40 @@ import { Button } from "@/components/ui/button"
 
 const navLinks = [
     { label: "About", href: "#about" },
-    { label: "Skills", href: "#skills" },
     { label: "Experience", href: "#experience" },
+    { label: "Skills", href: "#skills" },
     { label: "Projects", href: "#projects" },
+    { label: "GitHub", href: "#github" },
     { label: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [activeSection, setActiveSection] = useState("");
+
+    useEffect(() => {
+        const sections = navLinks
+            .map((link) => document.querySelector(link.href))
+            .filter((el): el is Element => el !== null);
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) setActiveSection(`#${entry.target.id}`);
+                });
+            },
+            { rootMargin: "-45% 0px -50% 0px" }
+        );
+        sections.forEach((section) => observer.observe(section));
+        return () => observer.disconnect();
+    }, []);
 
     useEffect(() => {
         const handleScroll = () => {
         setIsScrolled(window.scrollY > 50);
         };
-        window.addEventListener("scroll", handleScroll);
+        handleScroll();
+        window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
@@ -37,7 +56,7 @@ export default function Navbar() {
                 ? "bg-card/75 backdrop-blur-lg border border-border/50 py-2.5 rounded-full shadow-lg max-w-4xl"
                 : "py-4 bg-transparent border-transparent"
             }`}>
-                <a href="#" className="text-xl font-bold flex items-center gap-1.5">
+                <a href="#" aria-label="Back to top" className="text-xl font-bold flex items-center gap-1.5">
                   <span className="gradient-text font-mono tracking-tighter">RS</span>
                 </a>
 
@@ -47,10 +66,15 @@ export default function Navbar() {
                     <a
                     key={link.label}
                     href={link.href}
-                    className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group py-1"
+                    aria-current={activeSection === link.href ? "true" : undefined}
+                    className={`text-sm font-medium transition-colors relative group py-1 ${
+                        activeSection === link.href ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                    }`}
                     >
                     {link.label}
-                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
+                    <span className={`absolute bottom-0 left-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full ${
+                        activeSection === link.href ? "w-full" : "w-0"
+                    }`} />
                     </a>
                 ))}
                 <Button size="sm" asChild className="rounded-full px-4 cursor-pointer">
@@ -61,6 +85,8 @@ export default function Navbar() {
                 {/* Mobile Menu Button */}
                 <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={isMobileMenuOpen}
                 className="md:hidden p-2 hover:bg-secondary rounded-full transition-colors text-foreground cursor-pointer"
                 >
                 {isMobileMenuOpen ? (

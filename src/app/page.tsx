@@ -8,23 +8,26 @@ import Hero from "@/components/sections/Hero";
 import { Project } from "@/components/sections/Project";
 import Skill from "@/components/sections/Skill";
 import ScrollToTop from "@/components/ui/ScrollToTop";
+import { getGitHubData } from "@/lib/github";
 
-export default function Home() {
+export default async function Home() {
+  const githubData = await getGitHubData();
+
   return (
-    <div className="min-h-screen bg-background dark">
+    <div className="min-h-screen bg-background">
       <Navbar />
       <main>
         <Hero />
-        <Skill />
-        <Experience />
-        <Project />
-        <GitHubActivity />
         <AboutSection />
+        <Experience />
+        <Skill />
+        <Project />
+        <GitHubActivity data={githubData} />
         <ContactSection />
       </main>
       <Footer />
       <ScrollToTop />
-    </div >
+    </div>
   );
 }
 

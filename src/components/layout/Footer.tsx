@@ -17,6 +17,7 @@ export default function Footer() {
                 <div className="flex items-center gap-4">
                     <a
                     href="https://github.com/Rachit-Etherion"
+                    aria-label="GitHub"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-2 rounded-lg hover:bg-secondary transition-colors"
@@ -25,6 +26,7 @@ export default function Footer() {
                     </a>
                     <a
                     href="https://www.linkedin.com/in/etherion/"
+                    aria-label="LinkedIn"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-2 rounded-lg hover:bg-secondary transition-colors"
@@ -33,6 +35,7 @@ export default function Footer() {
                     </a>
                     <a
                     href="mailto:rachitthakur01@gmail.com"
+                    aria-label="Email"
                     className="p-2 rounded-lg hover:bg-secondary transition-colors"
                     >
                     <Mail className="w-5 h-5 text-muted-foreground hover:text-foreground" />

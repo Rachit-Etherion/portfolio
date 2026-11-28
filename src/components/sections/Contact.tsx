@@ -5,13 +5,14 @@ import { Mail, Linkedin, Github, MapPin, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
+const EMAIL = "rachitthakur01@gmail.com";
+
 const ContactSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState({ name: "", email: "", message: "" });
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const contactLinks = [
     {
@@ -58,25 +59,18 @@ const ContactSection = () => {
     return valid;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
-    setIsSubmitting(true);
-    try {
-      // Simulate API submit latency
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      toast.success("Message sent successfully!", {
-        description: "Thanks for reaching out! I'll get back to you soon.",
-      });
-      setFormData({ name: "", email: "", message: "" });
-    } catch (error) {
-      toast.error("Failed to send message.", {
-        description: "Please try emailing me directly at rachitthakur01@gmail.com.",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+    // No backend: hand the message to the visitor's email client, prefilled.
+    const subject = `Portfolio inquiry from ${formData.name.trim()}`;
+    const body = `${formData.message.trim()}\n\n— ${formData.name.trim()} (${formData.email.trim()})`;
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    toast.success("Opening your email app…", {
+      description: `If nothing opens, email me directly at ${EMAIL}.`,
+    });
   };
 
   return (
@@ -89,11 +83,11 @@ const ContactSection = () => {
           className="text-center mb-16"
         >
           <span className="text-primary font-mono text-sm tracking-wider uppercase mb-4 block">
-            Let's Connect
+            Let&apos;s Connect
           </span>
           <h2 className="text-3xl lg:text-4xl font-bold mb-4 text-foreground">Get In Touch</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            I'm always open to discussing new opportunities, interesting projects, or just chatting about technology. Feel free to reach out!
+            I&apos;m always open to discussing new opportunities, interesting projects, or just chatting about technology. Feel free to reach out!
           </p>
         </motion.div>
 
@@ -131,7 +125,7 @@ const ContactSection = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="glass-card rounded-xl p-6 flex items-center gap-3 justify-center border border-border"
             >
-              <MapPin className="w-5 h-5 text-primary shrink-0 animate-bounce" />
+              <MapPin className="w-5 h-5 text-primary shrink-0" />
               <span className="text-muted-foreground text-sm font-medium">Based in Pune, Maharashtra, India</span>
             </motion.div>
           </div>
@@ -145,10 +139,10 @@ const ContactSection = () => {
           >
             <h3 className="text-xl font-bold mb-2 text-foreground">Send a Message</h3>
             <p className="text-sm text-muted-foreground mb-6">
-              Fill out the form below to get in touch. I usually reply within 24 hours.
+              Fill out the form and it will open in your email app, ready to send. I usually reply within a couple of days.
             </p>
 
-            <form onSubmit={handleSubmit} className="space-y-4 text-left">
+            <form onSubmit={handleSubmit} noValidate className="space-y-4 text-left">
               <div>
                 <label htmlFor="name" className="block text-xs font-mono uppercase tracking-wider text-muted-foreground mb-1">
                   Name
@@ -194,18 +188,9 @@ const ContactSection = () => {
                 {errors.message && <p className="text-xs text-destructive mt-1 font-mono">{errors.message}</p>}
               </div>
 
-              <Button type="submit" disabled={isSubmitting} className="w-full gap-2 cursor-pointer">
-                {isSubmitting ? (
-                  <>
-                    <div className="w-4 h-4 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin" />
-                    Sending Message...
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-4 h-4" />
-                    Send Message
-                  </>
-                )}
+              <Button type="submit" className="w-full gap-2 cursor-pointer">
+                <Send className="w-4 h-4" />
+                Send Message
               </Button>
             </form>
           </motion.div>

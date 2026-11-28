@@ -43,7 +43,7 @@ export default function Hero() {
             <div className="w-48 h-48 lg:w-56 lg:h-56 rounded-full overflow-hidden border-4 border-primary/20 glow-effect relative bg-secondary/50">
               <Image
                 src="/Profile_Pic.JPG"
-                alt="Rachit Singh"
+                alt="Portrait of Rachit Singh"
                 width={224}
                 height={224}
                 priority
@@ -80,7 +80,7 @@ export default function Hero() {
               transition={{ delay: 0.3 }}
               className="text-4xl lg:text-6xl font-bold mb-4 text-foreground"
             >
-              Hi, I'm <span className="gradient-text">Rachit Singh</span>
+              Hi, I&apos;m <span className="gradient-text">Rachit Singh</span>
             </motion.h1>
 
             <motion.p
@@ -99,8 +99,12 @@ export default function Hero() {
               transition={{ delay: 0.5 }}
               className="text-muted-foreground max-w-2xl mb-8 leading-relaxed"
             >
-              Senior Backend Engineer on the <span className="text-primary font-semibold">Buy Side</span> engineering team.
-              Passionate about distributed systems, low-latency financial architectures, and high-throughput data processing.
+              I build scalable backend systems and distributed services in{" "}
+              <span className="text-foreground font-medium">Python</span> and{" "}
+              <span className="text-foreground font-medium">Node.js</span>. Currently building microservices for{" "}
+              <span className="text-primary font-semibold">portfolio analytics</span>,{" "}
+              <span className="text-primary font-semibold">risk &amp; VaR reporting</span>, and{" "}
+              <span className="text-primary font-semibold">data entitlements</span> at Bloomberg, powering 10K+ client reports a day.
             </motion.p>
 
             {/* Tech Stack Quick View */}
@@ -110,8 +114,8 @@ export default function Hero() {
               transition={{ delay: 0.55 }}
               className="flex flex-wrap justify-center lg:justify-start gap-2 mb-8"
             >
-              {["Python", "Java", "Node.js", "AWS", "PostgreSQL", "Docker"].map(
-                (tech, i) => (
+              {["Python", "TypeScript", "Node.js", "FastAPI", "Kafka", "PostgreSQL", "AWS"].map(
+                (tech) => (
                   <span key={tech} className="tech-badge">
                     {tech}
                   </span>
@@ -149,6 +153,7 @@ export default function Hero() {
             >
               <a
                 href="https://github.com/Rachit-Etherion"
+                aria-label="GitHub"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-full bg-secondary hover:bg-accent transition-colors"
@@ -157,6 +162,7 @@ export default function Hero() {
               </a>
               <a
                 href="https://www.linkedin.com/in/etherion/"
+                aria-label="LinkedIn"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-full bg-secondary hover:bg-accent transition-colors"
@@ -165,6 +171,7 @@ export default function Hero() {
               </a>
               <a
                 href="mailto:rachitthakur01@gmail.com"
+                aria-label="Email"
                 className="p-3 rounded-full bg-secondary hover:bg-accent transition-colors"
               >
                 <Mail className="w-5 h-5" />
@@ -178,7 +185,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:block"
         >
           <motion.div
             animate={{ y: [0, 10, 0] }}
