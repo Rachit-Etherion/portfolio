@@ -13,12 +13,12 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #0f172a 0%, #134e4a 100%)",
-          color: "#5eead4",
+          background: "#171A21",
+          color: "#F6F7F9",
           fontSize: 88,
-          fontWeight: 800,
-          letterSpacing: -6,
-          fontFamily: "monospace",
+          fontWeight: 700,
+          letterSpacing: -4,
+          fontFamily: "sans-serif",
         }}
       >
         RS

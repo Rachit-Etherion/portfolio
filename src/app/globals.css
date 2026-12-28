@@ -1,197 +1,202 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
 @config "../../tailwind.config.ts";
 
+@custom-variant dark (&:where(.dark, .dark *));
 
-/* Portfolio Design System - Dark Developer Theme */
-
+/*
+  Tokens. Light is the default; .dark on <html> switches the palette.
+  paper   #F6F7F9   ink    #171A21   graphite #5E6573
+  rule    #DDE1E7   wash   #ECEEF2   signal   #2B50E0
+*/
 @layer base {
   :root {
     --background: 220 20% 97%;
-    --foreground: 220 20% 10%;
-
-    --card: 220 20% 100%;
-    --card-foreground: 220 20% 10%;
-
-    --popover: 220 20% 100%;
-    --popover-foreground: 220 20% 10%;
-
-    --primary: 174 72% 40%;
+    --foreground: 222 18% 11%;
+    --muted: 220 18% 94%;
+    --muted-foreground: 220 10% 41%;
+    --border: 216 16% 89%;
+    --primary: 228 75% 52%;
     --primary-foreground: 0 0% 100%;
+    --ring: 228 75% 52%;
 
-    --secondary: 220 15% 92%;
-    --secondary-foreground: 220 20% 20%;
-
-    --muted: 220 15% 94%;
-    --muted-foreground: 220 10% 45%;
-
-    --accent: 174 72% 94%;
-    --accent-foreground: 174 72% 25%;
-
-    --destructive: 0 84% 60%;
+    /* kept for shadcn primitives */
+    --card: var(--background);
+    --card-foreground: var(--foreground);
+    --popover: 0 0% 100%;
+    --popover-foreground: var(--foreground);
+    --secondary: var(--muted);
+    --secondary-foreground: var(--foreground);
+    --accent: var(--muted);
+    --accent-foreground: var(--foreground);
+    --destructive: 0 72% 48%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 220 15% 88%;
-    --input: 220 15% 88%;
-    --ring: 174 72% 40%;
-
-    --radius: 0.75rem;
-
-    --sidebar-background: 220 20% 98%;
-    --sidebar-foreground: 220 10% 30%;
-    --sidebar-primary: 174 72% 40%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 174 72% 94%;
-    --sidebar-accent-foreground: 174 72% 25%;
-    --sidebar-border: 220 15% 88%;
-    --sidebar-ring: 174 72% 40%;
-
-    /* Custom tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(174 72% 40%), hsl(190 80% 50%));
-    --gradient-hero: linear-gradient(180deg, hsl(220 20% 97%) 0%, hsl(220 25% 94%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(220 20% 100%), hsl(220 15% 98%));
-    --glow-primary: 0 0 40px hsl(174 72% 40% / 0.2);
-    --shadow-card: 0 4px 24px hsl(220 20% 10% / 0.06);
-    --shadow-elevated: 0 8px 32px hsl(220 20% 10% / 0.1);
+    --input: var(--border);
+    --radius: 0.375rem;
   }
 
   .dark {
-    --background: 220 25% 8%;
-    --foreground: 220 10% 94%;
-
-    --card: 220 25% 11%;
-    --card-foreground: 220 10% 94%;
-
-    --popover: 220 25% 11%;
-    --popover-foreground: 220 10% 94%;
-
-    --primary: 174 72% 50%;
-    --primary-foreground: 220 25% 8%;
-
-    --secondary: 220 20% 16%;
-    --secondary-foreground: 220 10% 88%;
-
-    --muted: 220 20% 14%;
-    --muted-foreground: 220 10% 55%;
-
-    --accent: 174 72% 15%;
-    --accent-foreground: 174 72% 70%;
-
-    --destructive: 0 62% 50%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 220 20% 16%;
-    --input: 220 20% 16%;
-    --ring: 174 72% 50%;
-
-    --sidebar-background: 220 25% 10%;
-    --sidebar-foreground: 220 10% 88%;
-    --sidebar-primary: 174 72% 50%;
-    --sidebar-primary-foreground: 220 25% 8%;
-    --sidebar-accent: 174 72% 15%;
-    --sidebar-accent-foreground: 174 72% 70%;
-    --sidebar-border: 220 20% 16%;
-    --sidebar-ring: 174 72% 50%;
-
-    /* Custom tokens - dark mode */
-    --gradient-primary: linear-gradient(135deg, hsl(174 72% 50%), hsl(190 80% 60%));
-    --gradient-hero: linear-gradient(180deg, hsl(220 25% 8%) 0%, hsl(220 30% 6%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(220 25% 12%), hsl(220 25% 10%));
-    --glow-primary: 0 0 60px hsl(174 72% 50% / 0.15);
-    --shadow-card: 0 4px 24px hsl(0 0% 0% / 0.3);
-    --shadow-elevated: 0 8px 32px hsl(0 0% 0% / 0.4);
+    --background: 218 21% 7%;
+    --foreground: 220 20% 92%;
+    --muted: 218 19% 11%;
+    --muted-foreground: 218 11% 63%;
+    --border: 219 16% 17%;
+    --primary: 228 100% 78%;
+    --primary-foreground: 218 21% 7%;
+    --ring: 228 100% 78%;
+    --popover: 218 19% 11%;
   }
 }
 
 @layer base {
   * {
-    @apply border-border;
+    border-color: hsl(var(--border));
   }
 
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   ::selection {
-    background: hsl(var(--primary) / 0.3);
+    background: hsl(var(--primary) / 0.2);
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
-    font-family: var(--font-inter), system-ui, sans-serif;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss02";
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-inter), system-ui, sans-serif;
-  }
-
-  code, pre, .font-mono {
-    font-family: var(--font-jetbrains-mono), monospace;
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
 @layer components {
-  .gradient-text {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-primary);
+  .container-page {
+    max-width: 66rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
   }
 
-  .glass-card {
-    @apply backdrop-blur-xl border border-border/50;
-    background: var(--gradient-card);
-    box-shadow: var(--shadow-card);
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
   }
 
-  .glow-effect {
-    box-shadow: var(--glow-primary);
+  /* Text link: underline sits low and thickens on hover. */
+  .link {
+    text-decoration-line: underline;
+    text-decoration-color: hsl(var(--border));
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 150ms, color 150ms;
   }
 
-  .tech-badge {
-    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium;
-    @apply bg-secondary text-secondary-foreground border border-border/50;
-    @apply transition-all duration-300 hover:border-primary/50 hover:bg-accent;
+  .link:hover {
+    text-decoration-color: currentColor;
   }
+}
 
-  .section-container {
-    @apply max-w-5xl mx-auto px-4 sm:px-6 lg:px-8;
-  }
+/*
+  Motion. One load sequence (hero text rises, then the trace draws), a gentle
+  reveal as each section scrolls in, and motion that answers clicks.
+  Everything here is switched off for prefers-reduced-motion.
+*/
 
-  .hero-gradient {
-    background: var(--gradient-hero);
-  }
+/* Theme switch: the browser's default crossfade is replaced by a circle reveal from Navbar.tsx. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
 
-  .animated-border {
-    @apply relative;
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 
-  .animated-border::before {
-    content: '';
-    @apply absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300;
-    background: var(--gradient-primary);
-    z-index: -1;
-    padding: 1px;
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-  }
+/* Hero load sequence. --d is each element's step in the sequence. */
+.rise {
+  animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--d, 0) * 90ms + 60ms);
+}
 
-  .animated-border:hover::before {
-    @apply opacity-100;
+/* Sections fade up as they enter the viewport. Pure CSS, so browsers without
+   scroll-driven animations simply show the content. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
   }
+}
+
+/* Highlights revealed by "Show more" */
+.expand-in {
+  animation: rise 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--d, 0) * 60ms);
+}
+
+/* Hero trace: spans grow from their start time, one after another. */
+@keyframes span-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes span-label {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.trace-bar {
+  transform-origin: left center;
+  animation: span-grow 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 160ms + 600ms);
+}
+
+.trace-label {
+  animation: span-label 400ms ease-out both;
+  animation-delay: calc(var(--i) * 160ms + 850ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-}
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .trace-bar,
+  .trace-label,
+  .rise,
+  .reveal,
+  .expand-in {
+    animation: none;
   }
 }
-

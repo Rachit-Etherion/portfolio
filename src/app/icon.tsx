@@ -14,13 +14,12 @@ export default function Icon() {
           alignItems: "center",
           justifyContent: "center",
           borderRadius: 12,
-          background: "linear-gradient(135deg, #0f172a 0%, #0b1220 100%)",
-          border: "3px solid #2dd4bf",
-          color: "#2dd4bf",
-          fontSize: 38,
-          fontWeight: 800,
+          background: "#171A21",
+          color: "#F6F7F9",
+          fontSize: 34,
+          fontWeight: 700,
           letterSpacing: -2,
-          fontFamily: "monospace",
+          fontFamily: "sans-serif",
         }}
       >
         RS

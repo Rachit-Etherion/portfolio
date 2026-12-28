@@ -1,33 +1,34 @@
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
-import AboutSection from "@/components/sections/About";
 import ContactSection from "@/components/sections/Contact";
 import { Experience } from "@/components/sections/Experience";
-import { GitHubActivity } from "@/components/sections/GithubActivities";
 import Hero from "@/components/sections/Hero";
+import Now from "@/components/sections/Now";
 import { Project } from "@/components/sections/Project";
 import Skill from "@/components/sections/Skill";
-import ScrollToTop from "@/components/ui/ScrollToTop";
 import { getGitHubData } from "@/lib/github";
 
 export default async function Home() {
   const githubData = await getGitHubData();
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      <a
+        href="#experience"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-foreground focus:px-3 focus:py-2 focus:text-background"
+      >
+        Skip to content
+      </a>
       <Navbar />
       <main>
         <Hero />
-        <AboutSection />
         <Experience />
+        <Now />
+        <Project github={githubData} />
         <Skill />
-        <Project />
-        <GitHubActivity data={githubData} />
         <ContactSection />
       </main>
       <Footer />
-      <ScrollToTop />
-    </div>
+    </>
   );
 }
-
