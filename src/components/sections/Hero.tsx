@@ -7,7 +7,7 @@ const step = (d: number) => ({ "--d": d }) as CSSProperties;
 
 export default function Hero() {
   return (
-    <section id="top" className="pb-16 pt-12 sm:pb-24 sm:pt-20">
+    <section id="top" className="pb-16 pt-28 sm:pb-24 sm:pt-36">
       <div className="container-page">
         <div className="rise flex items-center gap-3" style={step(0)}>
           <Image
